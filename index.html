@@ -227,6 +227,52 @@
   /* ===== POR QUE FUNCIONA ===== */
   .secao-clara{ background: #fff; }
 
+  /* ===== QUEM JÁ GARANTIU (fotos reais) ===== */
+  .grid-fotos-reais{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .card-foto-real{
+    background: var(--creme-card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    overflow:hidden;
+  }
+
+  .foto-real{
+    aspect-ratio: 1 / 1;
+    background: #f0e4dc;
+  }
+
+  .foto-real img{
+    width:100%;
+    height:100%;
+    object-fit: cover;
+  }
+
+  .legenda-foto{
+    font-size: 13px;
+    padding: 10px 12px 4px;
+    color: var(--texto);
+    font-style: italic;
+  }
+
+  .nome-foto{
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 12px 12px;
+    color: var(--texto-claro);
+  }
+
+  .nome-foto span{ font-weight: 400; }
+
+  @media (min-width: 600px){
+    .grid-fotos-reais{ grid-template-columns: repeat(3, 1fr); }
+  }
+
   /* ===== BÔNUS EXCLUSIVOS (cards com imagem) ===== */
   .eyebrow-bonus{
     text-align:center;
@@ -736,6 +782,54 @@
   </div>
 </section>
 
+<!-- ===================== QUEM JÁ GARANTIU (FOTOS REAIS) ===================== -->
+<section class="secao-clara">
+  <div class="container">
+    <h2 class="titulo-secao">Quem já garantiu</h2>
+    <p class="subtitulo-secao">Mães de todo o Brasil já estão brincando com as filhas</p>
+
+    <div class="grid-fotos-reais">
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="Prova-Social-01-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de boneca"></div>
+        <p class="legenda-foto">"Minha filha não soltou mais as casinhas, foi amor à primeira montada."</p>
+        <p class="nome-foto">Juliana R. <span>· SP</span></p>
+      </div>
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="Prova-Social-02-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de boneca"></div>
+        <p class="legenda-foto">"A gente passou a tarde toda montando junto, foi muito especial."</p>
+        <p class="nome-foto">Fernanda L. <span>· MG</span></p>
+      </div>
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="Prova-Social-03-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de boneca"></div>
+        <p class="legenda-foto">"Ela ficou tão orgulhosa do que montou que mostrou pra família toda."</p>
+        <p class="nome-foto">Patrícia O. <span>· RJ</span></p>
+      </div>
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="Prova-Social-04-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de boneca"></div>
+        <p class="legenda-foto">"Substituiu o tablet sem nenhuma birra, recomendo demais."</p>
+        <p class="nome-foto">Camila B. <span>· PR</span></p>
+      </div>
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="Prova-Social-05-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de boneca"></div>
+        <p class="legenda-foto">"Imprimi e já montamos 4 casinhas diferentes, ela quer mais."</p>
+        <p class="nome-foto">Renata C. <span>· BA</span></p>
+      </div>
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="Prova-Social-06-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de boneca"></div>
+        <p class="legenda-foto">"Melhor compra que fiz, ela brinca todo dia depois da escola."</p>
+        <p class="nome-foto">Larissa M. <span>· RS</span></p>
+      </div>
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="Prova-Social-07-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de boneca"></div>
+        <p class="legenda-foto">"Vale muito a pena, já imprimi pra duas sobrinhas também."</p>
+        <p class="nome-foto">Marina S. <span>· SC</span></p>
+      </div>
+    </div>
+
+    <p class="total-bonus">+ de 3.000 mães já garantiram o kit</p>
+  </div>
+</section>
+
 <!-- ===================== BÔNUS EXCLUSIVOS ===================== -->
 <section>
   <div class="container">
@@ -814,59 +908,6 @@
   </div>
 </section>
 
-<!-- ===================== QUEM JÁ GARANTIU ===================== -->
-<section>
-  <div class="container">
-    <h2 class="titulo-secao">Quem já garantiu</h2>
-    <p class="subtitulo-secao">Mães de todo o Brasil já estão brincando com as filhas</p>
-
-    <div class="grid-depoimentos">
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">JR</div>
-          <div class="nome-cidade">Juliana R.<small>SP</small></div>
-        </div>
-        ✓ Garantiu o Kit Premium
-      </div>
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">FL</div>
-          <div class="nome-cidade">Fernanda L.<small>MG</small></div>
-        </div>
-        ✓ Garantiu o Kit Premium
-      </div>
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">PO</div>
-          <div class="nome-cidade">Patrícia O.<small>RJ</small></div>
-        </div>
-        ✓ Garantiu o Kit Básico
-      </div>
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">CB</div>
-          <div class="nome-cidade">Camila B.<small>PR</small></div>
-        </div>
-        ✓ Garantiu o Kit Premium
-      </div>
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">RC</div>
-          <div class="nome-cidade">Renata C.<small>BA</small></div>
-        </div>
-        ✓ Garantiu o Kit Premium
-      </div>
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">LM</div>
-          <div class="nome-cidade">Larissa M.<small>RS</small></div>
-        </div>
-        ✓ Garantiu o Kit Básico
-      </div>
-    </div>
-    <p style="text-align:center; margin-top:18px; font-weight:700; color:var(--rosa-escuro);">+ de 3.000 mães já garantiram o kit</p>
-  </div>
-</section>
 
 
 <!-- ===================== PLANOS ===================== -->
