@@ -685,27 +685,74 @@
 
   .btn-cta-roxo:active{ transform: scale(0.98); }
 
-  /* ===== TOAST SOCIAL PROOF ===== */
+  /* ===== TOAST SOCIAL PROOF (compradores recentes) ===== */
   #toast-prova{
     position: fixed;
     bottom: 16px;
     left: 16px;
+    right: 16px;
+    margin: 0 auto;
+    max-width: 320px;
     background: #fff;
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    box-shadow: var(--sombra);
-    padding: 10px 14px;
-    font-size: 13px;
-    max-width: 260px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+    padding: 12px 14px;
     display:flex;
     align-items:center;
     gap: 10px;
-    transform: translateY(120%);
-    transition: transform .4s ease;
+    transform: translateY(140%);
+    opacity: 0;
+    transition: transform .4s ease, opacity .4s ease;
     z-index: 40;
   }
 
-  #toast-prova.visivel{ transform: translateY(0); }
+  #toast-prova.visivel{ transform: translateY(0); opacity: 1; }
+
+  .toast-avatar{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--rosa);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 14px;
+    font-weight:800;
+    flex-shrink:0;
+  }
+
+  .toast-conteudo{ flex:1; min-width:0; }
+
+  .toast-nome-linha{
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto);
+    line-height:1.3;
+  }
+
+  .toast-nome-linha span{ color: var(--verde-escuro); }
+
+  .toast-tempo{
+    font-size: 11px;
+    color: var(--texto-claro);
+    margin-top: 1px;
+  }
+
+  .toast-fechar{
+    background:none;
+    border:none;
+    font-size: 16px;
+    color: var(--texto-claro);
+    cursor:pointer;
+    line-height:1;
+    padding: 2px 4px;
+    flex-shrink:0;
+  }
+
+  @media (min-width: 600px){
+    #toast-prova{ left: 16px; right: auto; margin: 0; }
+  }
 
   /* ===== POPUP UPSELL ===== */
   #overlay-popup{
@@ -720,6 +767,19 @@
   }
 
   #overlay-popup.aberto{ display:flex; }
+
+  #overlay-popup-saida{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding: 16px;
+    z-index: 101;
+  }
+
+  #overlay-popup-saida.aberto{ display:flex; }
 
   .caixa-popup{
     background:#fff;
@@ -1132,10 +1192,14 @@
   </div>
 </footer>
 
-<!-- ===================== TOAST DE PROVA SOCIAL ===================== -->
+<!-- ===================== TOAST DE COMPRADORES RECENTES ===================== -->
 <div id="toast-prova">
-  <span style="font-size:20px;">✅</span>
-  <span id="texto-toast">Patrícia, de RJ, acabou de comprar o Kit Básico</span>
+  <div class="toast-avatar" id="toast-avatar">P</div>
+  <div class="toast-conteudo">
+    <div class="toast-nome-linha" id="texto-toast">Patrícia, de RJ <span>acabou de adquirir o Pacote Básico</span></div>
+    <div class="toast-tempo">há poucos segundos</div>
+  </div>
+  <button class="toast-fechar" id="fechar-toast">×</button>
 </div>
 
 <!-- ===================== POPUP UPSELL ===================== -->
@@ -1150,6 +1214,18 @@
   </div>
 </div>
 
+<!-- ===================== POPUP DE SAÍDA (EXIT-INTENT) ===================== -->
+<div id="overlay-popup-saida">
+  <div class="caixa-popup">
+    <button class="fechar-popup" id="fechar-popup-saida">×</button>
+    <div style="font-size:32px;">🚨🎁</div>
+    <h3>Espera! Antes de você ir...</h3>
+    <p>Vi que você está saindo sem garantir o seu kit. Por isso vou liberar o <strong>menor preço que já oferecemos</strong>: o Kit Premium completo, com 12 casinhas, bonecas e todos os acessórios, por apenas <strong>R$14,90</strong>. É só pra agora, antes de você fechar a página.</p>
+    <a href="#" class="btn btn-popup-sim" id="btn-popup-saida-sim">🎁 Sim! Quero por R$14,90</a>
+    <button class="btn-popup-nao" id="btn-popup-saida-nao">Não, vou perder essa oferta</button>
+  </div>
+</div>
+
 <script>
   // =================================================================
   // PLACEHOLDER: links de checkout do Wiapy.
@@ -1158,8 +1234,10 @@
   var LINK_BASICO  = "#"; // Wiapy — Básico R$9,90
   var LINK_POPUP   = "#"; // Wiapy — Plano Secreto (Upsell/Pop-up) R$16,90
   var LINK_PREMIUM = "#"; // Wiapy — Premium R$25,90
+  var LINK_SAIDA   = "#"; // Wiapy — Oferta de saída (Exit-Intent) R$14,90
 
   var overlay = document.getElementById('overlay-popup');
+  var overlaySaida = document.getElementById('overlay-popup-saida');
 
   function abrirPopup(e){
     e.preventDefault();
@@ -1192,25 +1270,115 @@
   });
 
   // =================================================================
-  // Toast rotativo de prova social (a cada 70 segundos)
+  // POPUP DE SAÍDA (EXIT-INTENT)
+  // Mostra a oferta especial quando o visitante tenta sair da página.
+  // Desktop: detecta o mouse saindo pelo topo da janela.
+  // Mobile: detecta quando a aba perde o foco (troca de app/aba) ou
+  // o usuário tenta voltar (botão "voltar" do navegador).
+  // Só mostra 1 vez por sessão, e nunca se o popup de upsell já estiver aberto.
   // =================================================================
-  var provas = [
-    "Patrícia, de RJ, acabou de comprar o Kit Básico",
-    "Juliana, de SP, acabou de comprar o Kit Premium",
-    "Renata, de BA, acabou de comprar o Kit Premium",
-    "Larissa, de RS, acabou de comprar o Kit Básico",
-    "Camila, de PR, acabou de comprar o Kit Premium"
+  (function(){
+    var jaMostrouSaida = sessionStorage.getItem('casinha_popup_saida_mostrado');
+    var podeMostrarSaida = !jaMostrouSaida;
+
+    function mostrarPopupSaida(){
+      if(!podeMostrarSaida) return;
+      if(overlay.classList.contains('aberto')) return; // não sobrepor com o popup de upsell
+      podeMostrarSaida = false;
+      sessionStorage.setItem('casinha_popup_saida_mostrado', '1');
+      overlaySaida.classList.add('aberto');
+    }
+
+    function fecharPopupSaida(){
+      overlaySaida.classList.remove('aberto');
+    }
+
+    // Desktop: mouse saindo pela parte de cima da tela
+    document.addEventListener('mouseout', function(e){
+      if(e.clientY <= 0 && !e.relatedTarget){
+        mostrarPopupSaida();
+      }
+    });
+
+    // Mobile/desktop: usuário tenta voltar com o botão do navegador
+    history.pushState(null, '', location.href);
+    window.addEventListener('popstate', function(){
+      mostrarPopupSaida();
+      history.pushState(null, '', location.href);
+    });
+
+    // Mobile: usuário minimiza ou troca de aba/app
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'hidden'){
+        mostrarPopupSaida();
+      }
+    });
+
+    // Mobile: rolagem rápida de volta pro topo da página
+    // (sinal comum de que a pessoa está indo embora ou voltar pro topo pra fechar a aba)
+    var ultimoScroll = window.scrollY;
+    var ultimoTempo = Date.now();
+
+    window.addEventListener('scroll', function(){
+      var scrollAtual = window.scrollY;
+      var agora = Date.now();
+      var deltaTempo = agora - ultimoTempo;
+      var deltaScroll = ultimoScroll - scrollAtual; // positivo = rolando pra cima
+
+      // Rolou pra cima rápido (mais de 250px em menos de 400ms) e já saiu do topo antes
+      if(deltaScroll > 250 && deltaTempo < 400 && ultimoScroll > 400){
+        mostrarPopupSaida();
+      }
+
+      ultimoScroll = scrollAtual;
+      ultimoTempo = agora;
+    }, { passive: true });
+
+    document.getElementById('fechar-popup-saida').addEventListener('click', fecharPopupSaida);
+
+    document.getElementById('btn-popup-saida-sim').addEventListener('click', function(e){
+      e.preventDefault();
+      window.location.href = LINK_SAIDA;
+    });
+
+    document.getElementById('btn-popup-saida-nao').addEventListener('click', function(){
+      fecharPopupSaida();
+    });
+  })();
+
+  // =================================================================
+  // Toast rotativo de compradores recentes (a cada 70 segundos)
+  // =================================================================
+  var compradores = [
+    { nome: "Patrícia, de RJ", plano: "Pacote Básico" },
+    { nome: "Juliana, de SP", plano: "Pacote Premium" },
+    { nome: "Renata, de BA", plano: "Pacote Premium" },
+    { nome: "Larissa, de RS", plano: "Pacote Básico" },
+    { nome: "Camila, de PR", plano: "Pacote Premium" }
   ];
-  var indiceProva = 0;
+  var indiceComprador = 0;
   var toast = document.getElementById('toast-prova');
   var textoToast = document.getElementById('texto-toast');
+  var avatarToast = document.getElementById('toast-avatar');
+  var fecharToast = document.getElementById('fechar-toast');
+  var timeoutToastAtual = null;
 
   function mostrarToast(){
-    textoToast.textContent = provas[indiceProva % provas.length];
-    indiceProva++;
+    var comprador = compradores[indiceComprador % compradores.length];
+    indiceComprador++;
+
+    avatarToast.textContent = comprador.nome.charAt(0).toUpperCase();
+    textoToast.innerHTML = comprador.nome + ' <span>acabou de adquirir o ' + comprador.plano + '</span>';
+
     toast.classList.add('visivel');
-    setTimeout(function(){ toast.classList.remove('visivel'); }, 6000);
+    if(timeoutToastAtual) clearTimeout(timeoutToastAtual);
+    timeoutToastAtual = setTimeout(function(){ toast.classList.remove('visivel'); }, 6000);
   }
+
+  fecharToast.addEventListener('click', function(){
+    toast.classList.remove('visivel');
+    if(timeoutToastAtual) clearTimeout(timeoutToastAtual);
+  });
 
   setTimeout(mostrarToast, 4000);
   setInterval(mostrarToast, 70000);
@@ -1252,3 +1420,4 @@
 
 </body>
 </html>
+
