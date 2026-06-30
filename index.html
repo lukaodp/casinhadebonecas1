@@ -45,6 +45,33 @@
 
   .container{ max-width: 720px; margin: 0 auto; padding: 0 20px; }
 
+  /* ===== TIMER FIXO ===== */
+  #barra-timer{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--rosa-escuro);
+    color: #fff;
+    text-align: center;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 8px;
+    flex-wrap:wrap;
+  }
+
+  #barra-timer .relogio{
+    font-weight: 800;
+    font-size: 14px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 6px;
+    padding: 2px 8px;
+    letter-spacing: 0.03em;
+  }
+
   /* ===== HEADER / HERO ===== */
   .hero{
     background: linear-gradient(180deg, #fff0e9 0%, var(--creme) 100%);
@@ -227,12 +254,26 @@
     font-weight:400;
   }
 
-  /* ===== GRID DE MOLDES ===== */
-  .grid-moldes{
-    display:grid;
-    grid-template-columns: repeat(4, 1fr);
+  /* ===== CARROSSEL DE MOLDES ===== */
+  .container-largo{ max-width: 720px; }
+
+  .carrossel-moldes{
+    display:flex;
     gap: 10px;
+    overflow-x: auto;
+    padding: 4px 20px 14px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
+
+  .carrossel-moldes .item-molde{
+    flex: 0 0 130px;
+    scroll-snap-align: start;
+  }
+
+  .carrossel-moldes::-webkit-scrollbar{ height: 6px; }
+  .carrossel-moldes::-webkit-scrollbar-thumb{ background: var(--borda); border-radius: 999px; }
 
   .item-molde{
     border-radius: 12px;
@@ -248,8 +289,8 @@
     object-fit: cover;
   }
 
-  @media (max-width: 480px){
-    .grid-moldes{ grid-template-columns: repeat(3, 1fr); }
+  @media (min-width: 600px){
+    .carrossel-moldes .item-molde{ flex: 0 0 160px; }
   }
 
   /* ===== DEPOIMENTOS / SOCIAL PROOF ===== */
@@ -535,6 +576,10 @@
 </head>
 <body>
 
+<!-- ===================== TIMER FIXO ===================== -->
+<div id="barra-timer">
+  🔥 Desconto válido por mais <span class="relogio" id="relogio">10:00</span></div>
+
 <!-- ===================== HERO ===================== -->
 <div class="hero">
   <div class="container">
@@ -600,28 +645,28 @@
 
 <!-- ===================== MOLDES ===================== -->
 <section class="secao-clara">
-  <div class="container">
+  <div class="container container-largo">
     <h2 class="titulo-secao">Alguns dos moldes que você recebe</h2>
     <p class="subtitulo-secao">Modelos prontos pra imprimir, recortar e montar.</p>
+  </div>
 
-    <div class="grid-moldes">
-      <div class="item-molde"><img src="mold-1.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-2.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-3.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-4.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-5.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-6.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-7.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-8.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-9.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-10.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-11.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-12.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-13.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-14.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-15.webp" alt="Molde de casinha de papel"></div>
-      <div class="item-molde"><img src="mold-16.webp" alt="Molde de casinha de papel"></div>
-    </div>
+  <div class="carrossel-moldes">
+    <div class="item-molde"><img src="mold-1.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-2.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-3.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-4.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-5.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-6.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-7.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-8.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-9.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-10.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-11.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-12.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-13.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-14.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-15.webp" alt="Molde de casinha de papel"></div>
+    <div class="item-molde"><img src="mold-16.webp" alt="Molde de casinha de papel"></div>
   </div>
 </section>
 
@@ -991,8 +1036,41 @@
 
   setTimeout(mostrarToast, 4000);
   setInterval(mostrarToast, 70000);
+
+  // =================================================================
+  // Timer de 10 minutos no topo
+  // Persiste durante a sessão (sessionStorage), pra não resetar
+  // se o lead rolar a página ou atualizar por acidente.
+  // =================================================================
+  (function(){
+    var DURACAO_SEGUNDOS = 10 * 60;
+    var chave = 'casinha_timer_fim';
+    var agora = Date.now();
+    var fim = parseInt(sessionStorage.getItem(chave), 10);
+
+    if(!fim || isNaN(fim) || fim < agora){
+      fim = agora + DURACAO_SEGUNDOS * 1000;
+      sessionStorage.setItem(chave, fim);
+    }
+
+    var relogio = document.getElementById('relogio');
+
+    function atualizarRelogio(){
+      var restante = Math.max(0, Math.floor((fim - Date.now()) / 1000));
+      var min = Math.floor(restante / 60);
+      var seg = restante % 60;
+      relogio.textContent = (min < 10 ? '0' : '') + min + ':' + (seg < 10 ? '0' : '') + seg;
+
+      if(restante <= 0){
+        clearInterval(intervaloRelogio);
+        relogio.textContent = '00:00';
+      }
+    }
+
+    atualizarRelogio();
+    var intervaloRelogio = setInterval(atualizarRelogio, 1000);
+  })();
 </script>
 
 </body>
 </html>
-
