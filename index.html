@@ -4,12 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kit Casinha de Boneca — Imprima e Monte</title>
-<meta name="description" content="Mais de 12 Casinhas de Boneca com +150 itens e 30+ bonecas para Imprimir, Montar e Brincar. Tire sua filha do celular sem brigas e sem gastar muito.">
+<meta name="description" content="Mais de 12 Casinhas de Boneca com +150 itens e +30 bonecas para Imprimir, Montar e Brincar. Tire sua filha do celular sem brigas e sem gastar muito.">
 
 <!-- ===================================================================
-  PLACEHOLDER: Meta Pixel
-  Cole aqui o script do Pixel quando for configurar o Meta CAPI / Wiapy.
+  META PIXEL — ID 980671014846386
 =================================================================== -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '980671014846386');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=980671014846386&ev=PageView&noscript=1"
+/></noscript>
 
 <style>
   :root{
@@ -863,7 +877,7 @@
     <div class="linha-numeros">
       <div class="numero-item"><strong>12</strong><span>Casinhas</span></div>
       <div class="numero-item"><strong>+150</strong><span>Itens</span></div>
-      <div class="numero-item"><strong>30+</strong><span>Bonecas</span></div>
+      <div class="numero-item"><strong>+30</strong><span>Bonecas</span></div>
     </div>
 
     <p class="subtitulo">Casinhas, bonecas e acessórios em papel — tire sua filha do celular sem brigas e sem gastar muito.</p>
@@ -896,7 +910,7 @@
     <div class="grid-beneficios">
       <div class="card-beneficio">
         <div class="icone">🏠</div>
-        <h3>12 Casinhas com +150 itens e 30+ bonecas</h3>
+        <h3>12 Casinhas com +150 itens e +30 bonecas</h3>
         <p>Casinhas, bonecas e acessórios em alta qualidade, prontos para imprimir.</p>
       </div>
       <div class="card-beneficio">
@@ -1058,7 +1072,7 @@
 
         <ul class="lista-itens">
           <li>12 Casinhas de Boneca</li>
-          <li>+150 itens e 30+ bonecas com troca de roupa</li>
+          <li>+150 itens e +30 bonecas com troca de roupa</li>
           <li>Todos os acessórios</li>
           <li>Kit Boneca Sereia</li>
           <li>Kit Boneca Professora</li>
@@ -1147,7 +1161,7 @@
     </details>
     <details>
       <summary>E se a minha filha enjoar rápido?</summary>
-      <p>É normal a criança ir e voltar entre brincadeiras. Por isso o kit tem 12 casinhas, mais de 150 itens e 30+ bonecas — sempre tem um modelo novo pra montar e manter o interesse por muito mais tempo do que um brinquedo só.</p>
+      <p>É normal a criança ir e voltar entre brincadeiras. Por isso o kit tem 12 casinhas, mais de 150 itens e +30 bonecas — sempre tem um modelo novo pra montar e manter o interesse por muito mais tempo do que um brinquedo só.</p>
     </details>
     <details>
       <summary>Quanto tempo demora pra montar a primeira casinha?</summary>
@@ -1254,6 +1268,7 @@
   // Botão Premium vai direto pro checkout Premium
   document.getElementById('btn-premium').addEventListener('click', function(e){
     e.preventDefault();
+    if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Premium R$25,90'});
     window.location.href = LINK_PREMIUM;
   });
 
@@ -1262,10 +1277,12 @@
 
   document.getElementById('btn-popup-premium').addEventListener('click', function(e){
     e.preventDefault();
+    if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Plano Secreto R$16,90'});
     window.location.href = LINK_POPUP;
   });
 
   document.getElementById('btn-popup-basico').addEventListener('click', function(){
+    if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Básico R$9,90'});
     window.location.href = LINK_BASICO;
   });
 
@@ -1338,6 +1355,7 @@
 
     document.getElementById('btn-popup-saida-sim').addEventListener('click', function(e){
       e.preventDefault();
+      if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Oferta de Saída R$14,90'});
       window.location.href = LINK_SAIDA;
     });
 
