@@ -1307,7 +1307,7 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
         </ul>
 
         <div class="preco-de">Antes: R$ 25,90</div>
-        <div class="preco-por">R$ 12,90</div>
+        <div class="preco-por">R$ 14,90</div>
         <div class="preco-avista">pagamento único</div>
 
         <ul class="lista-itens">
@@ -1318,7 +1318,7 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
           <li>Garantia de 7 dias</li>
         </ul>
 
-        <a href="#" class="btn btn-principal" id="btn-premium">Comprar por R$ 12,90</a>
+        <a href="#" class="btn btn-principal" id="btn-premium">Comprar por R$ 14,90</a>
       </div>
 
     </div>
@@ -1472,8 +1472,8 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
     <button class="fechar-popup" id="fechar-popup-saida">×</button>
     <div style="font-size:32px;">🚨🎁</div>
     <h3>Espera! Antes de você ir...</h3>
-    <p>Vi que você está saindo sem garantir seu kit. Por isso vou liberar o <strong>menor preço que já oferecemos</strong>: o Kit Básico, com +12 casinhas, bonecas e todos os acessórios, por apenas <strong>R$ 9,90</strong>. É só por agora, antes de você fechar a página.</p>
-    <a href="#" class="btn btn-popup-sim" id="btn-popup-saida-sim">🎁 Sim! Quero por R$ 9,90</a>
+    <p>Vi que você está saindo sem garantir seu kit. Por isso vou liberar o <strong>Premium com o menor preço que já oferecemos</strong>: com o Kit Princesas, o Kit Mundo Cubos e atualizações todo mês, por apenas <strong>R$ 12,90</strong>. É só por agora, antes de você fechar a página.</p>
+    <a href="#" class="btn btn-popup-sim" id="btn-popup-saida-sim">🎁 Sim! Quero por R$ 12,90</a>
     <button class="btn-popup-nao" id="btn-popup-saida-nao">Não, vou perder essa oferta</button>
   </div>
 </div>
@@ -1482,9 +1482,10 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
   // =================================================================
   // Links de checkout — atualizados
   // =================================================================
-  var LINK_BASICO  = "https://pay.wiapy.com/7fy_ZYr3Uj"; // Básico (R$ 9,90)
-  var LINK_PREMIUM = "https://pay.wiapy.com/3XyktLKD_t"; // Premium (R$ 12,90)
-  var LINK_SAIDA   = "https://pay.wiapy.com/7fy_ZYr3Uj"; // Oferta de Saída / Exit-Intent (R$ 9,90)
+  var LINK_BASICO           = "https://pay.wiapy.com/7fy_ZYr3Uj"; // Básico (R$ 9,90)
+  var LINK_PREMIUM          = "https://pay.wiapy.com/O1ToJI2lkXI"; // Premium normal (R$ 14,90)
+  var LINK_PREMIUM_DESCONTO = "https://pay.wiapy.com/3XyktLKD_t"; // Premium com desconto - saída e upsell do Básico (R$ 12,90)
+  var LINK_SAIDA            = "https://pay.wiapy.com/3XyktLKD_t"; // Oferta de Saída / Exit-Intent (R$ 12,90)
 
   var overlay = document.getElementById('overlay-popup');
   var overlaySaida = document.getElementById('overlay-popup-saida');
@@ -1504,7 +1505,7 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
   // Botão Premium vai direto pro checkout do Premium
   document.getElementById('btn-premium').addEventListener('click', function(e){
     e.preventDefault();
-    if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Premium R$12,90'});
+    if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Premium R$14,90'});
     window.location.href = LINK_PREMIUM;
   });
 
@@ -1514,7 +1515,7 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
   document.getElementById('btn-popup-premium').addEventListener('click', function(e){
     e.preventDefault();
     if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Premium via Upsell R$12,90'});
-    window.location.href = LINK_PREMIUM;
+    window.location.href = LINK_PREMIUM_DESCONTO;
   });
 
   document.getElementById('btn-popup-basico').addEventListener('click', function(){
@@ -1612,7 +1613,7 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
 
     document.getElementById('btn-popup-saida-sim').addEventListener('click', function(e){
       e.preventDefault();
-      if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Oferta de Saída R$9,90'});
+      if(typeof fbq === 'function') fbq('track', 'InitiateCheckout', {content_name: 'Oferta de Saída R$12,90'});
       window.location.href = LINK_SAIDA;
     });
 
