@@ -599,6 +599,16 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
     gap: 14px;
   }
 
+  .grid-prints-depoimentos{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 480px){
+    .grid-prints-depoimentos{ grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  }
+
   .card-depoimento{
     background: var(--creme-card);
     border: 1px solid var(--borda);
@@ -1182,6 +1192,11 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
 
     <div class="grid-fotos-reais">
       <div class="card-foto-real">
+        <div class="foto-real"><img src="real-3.png" alt="Mãe e filha montando o kit casinha de bonecas"></div>
+        <p class="legenda-foto">"Chegou rapidinho e o truque da fita foi muito bom, pude imprimir em casa."</p>
+        <p class="nome-foto">Bianca R. <span>· BA</span></p>
+      </div>
+      <div class="card-foto-real">
         <div class="foto-real"><img src="Prova-Social-04-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de bonecas"></div>
         <p class="legenda-foto">"Substituiu o tablet sem nenhum chilique, recomendo muito."</p>
         <p class="nome-foto">Camila B. <span>· SP</span></p>
@@ -1195,6 +1210,11 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
         <div class="foto-real"><img src="Prova-Social-06-Boneca-de-Papel.webp" alt="Mãe e filha montando o kit casinha de bonecas"></div>
         <p class="legenda-foto">"A melhor compra que fiz, ela brinca todos os dias depois da escola."</p>
         <p class="nome-foto">Larissa M. <span>· MG</span></p>
+      </div>
+      <div class="card-foto-real">
+        <div class="foto-real"><img src="real-1.png" alt="Mãe e filha montando o kit casinha de bonecas"></div>
+        <p class="legenda-foto">"Minha filha ficou horas montando, nem lembrou do celular."</p>
+        <p class="nome-foto">Juliana P. <span>· PR</span></p>
       </div>
     </div>
 
@@ -1350,27 +1370,15 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
     <h2 class="titulo-secao">O que as mamães dizem</h2>
     <p class="subtitulo-secao"><span style="color:var(--dourado); letter-spacing:2px;">★★★★★</span> 4.9/5 — 300+ avaliações</p>
 
-    <div style="display:flex; flex-direction:column; gap:14px;">
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">AP</div>
-          <div class="nome-cidade">Ana Paula M.<small>★★★★★</small></div>
-        </div>
-        "Minha filha de 6 anos largou o tablet e passou a tarde inteira montando as casinhas. Chorei de emoção."
+    <div class="grid-prints-depoimentos">
+      <div class="card-depoimento" style="padding:0; overflow:hidden;">
+        <img src="dep-wpp-c.webp" alt="Print de depoimento no WhatsApp" style="width:100%; display:block;">
       </div>
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">CF</div>
-          <div class="nome-cidade">Cris Ferreira<small>★★★★★</small></div>
-        </div>
-        "Super fácil de imprimir e montar. Comprei na quarta e na quinta já estava brincando com a Lara."
+      <div class="card-depoimento" style="padding:0; overflow:hidden;">
+        <img src="dep-wpp-a.webp" alt="Print de depoimento no WhatsApp" style="width:100%; display:block;">
       </div>
-      <div class="card-depoimento">
-        <div class="avatar-linha">
-          <div class="avatar">MS</div>
-          <div class="nome-cidade">Marina S.<small>★★★★★</small></div>
-        </div>
-        "Vale cada centavo. Já imprimi 3 vezes e vou imprimir mais. A melhor compra que fiz para minha filha."
+      <div class="card-depoimento" style="padding:0; overflow:hidden;">
+        <img src="dep-wpp-b.webp" alt="Print de depoimento no WhatsApp" style="width:100%; display:block;">
       </div>
     </div>
   </div>
@@ -1384,7 +1392,7 @@ src="https://www.facebook.com/tr?id=27802537406016882&ev=PageView&noscript=1"
 
     <details>
       <summary>Para qual idade é essa coleção?</summary>
-      <p>O kit é pensado para meninas a partir de 3 anos, com a ajuda de um adulto na hora de recortar. Meninas até 10 anos costumam se divertir muitíssimo, já que dá pra trocar a roupa, montar quartos e criar histórias diferentes em cada brincadeira.</p>
+      <p>O kit é pensado para crianças a partir de 3 anos, com a ajuda de um adulto na hora de recortar. Funciona muito bem para meninas até 10 anos, que se divertem trocando a roupa, montando quartos e criando histórias diferentes em cada brincadeira — e também para meninos, já que o Kit Mundo Cubos traz bonecos e vários heróis para montar e brincar.</p>
     </details>
     <details>
       <summary>Qual é a diferença entre o Básico e o Premium?</summary>
